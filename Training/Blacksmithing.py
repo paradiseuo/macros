@@ -4,7 +4,8 @@
 # Needs: a smith's hammer, spare hammers, ingots, and an anvil and a forge nearby.
 #
 # It smelts what it makes, which returns two thirds of the iron.
-# WARNING: it smelts every item of the same kind in the backpack, so keep valuable gear elsewhere.
+# WARNING: it smelts every item of the same kind in the backpack, so keep valuable gear
+# elsewhere.
 
 import API
 

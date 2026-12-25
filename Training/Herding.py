@@ -2,7 +2,8 @@
 #
 # Needs: a shepherd's crook, and a creature close to the shepherd's skill.
 #
-# It sends the creature to the spot it already stands on. Restart it to pick a harder one as the skill rises.
+# It sends the creature to the spot it already stands on. Restart it to pick a harder one as the
+# skill rises.
 
 import API
 

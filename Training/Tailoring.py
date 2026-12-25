@@ -4,7 +4,8 @@
 # Needs: sewing kits, scissors, and cloth or leather.
 #
 # It cuts what it makes back into cloth or leather.
-# WARNING: it cuts every item of the same kind in the backpack, so keep worn clothing and armor elsewhere.
+# WARNING: it cuts every item of the same kind in the backpack, so keep worn clothing and armor
+# elsewhere.
 
 import API
 

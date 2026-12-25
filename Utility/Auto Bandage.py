@@ -2,8 +2,10 @@
 #
 # Needs: bandages in the backpack.
 #
-# It bandages the character whenever it's hurt, and cures poison once Healing and Anatomy are both 60.
-# It waits while the character is hidden, dead, or choosing a target, so it never gives away a hiding spot or steals a cursor.
+# It bandages the character whenever it's hurt, and cures poison once Healing and Anatomy are
+# both 60.
+# It waits while the character is hidden, dead, or choosing a target, so it never gives away a
+# hiding spot or steals a cursor.
 
 import API
 

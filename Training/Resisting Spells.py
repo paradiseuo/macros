@@ -3,7 +3,8 @@
 # Needs: reagents, and enough Magery to cast the spells below.
 #
 # WARNING: the spells hurt the caster. Run it outside a guard zone, with nothing hostile nearby.
-# It heals before each spell, and changes spells as the skill rises, since each circle stops training at its own limit.
+# It heals before each spell, and changes spells as the skill rises, since each circle stops
+# training at its own limit.
 
 import API
 

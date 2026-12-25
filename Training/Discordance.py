@@ -2,7 +2,8 @@
 #
 # Needs: an instrument, and spares, in the backpack, and a monster close to the bard's skill.
 #
-# It asks for another monster when the first is gone. Restart it to pick a tougher one as the skill rises.
+# It asks for another monster when the first is gone. Restart it to pick a tougher one as the
+# skill rises.
 
 import API
 

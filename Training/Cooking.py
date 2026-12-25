@@ -1,7 +1,8 @@
 # Cooking
 #
 # First: make one item by hand, so Make Last knows what to make.
-# Needs: spare tools in the backpack, and materials: ingredients, and an oven or a campfire beside the cook for anything that needs heat.
+# Needs: spare tools in the backpack, and materials: ingredients, and an oven or a campfire
+# beside the cook for anything that needs heat.
 
 import API
 

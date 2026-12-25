@@ -1,6 +1,7 @@
 # Healing
 #
-# Needs: a hireling of one's own, and several thousand bandages. A pet trains Veterinary instead.
+# Needs: a hireling of one's own, and several thousand bandages. A pet trains Veterinary
+# instead.
 #
 # It attacks the hireling, and bandages it whenever it gets low.
 
