@@ -1,0 +1,107 @@
+# Tailoring
+#
+# First: make one item by hand, so Make Last knows what to make.
+# Needs: sewing kits, scissors, and cloth or leather.
+#
+# It cuts what it makes back into cloth or leather.
+# WARNING: it cuts every item of the same kind in the backpack, so keep worn clothing and armor elsewhere.
+
+import API
+
+SKILL = "Tailoring"
+STOP_AT = 100.0
+CUT_EVERY = 10  # crafts between cutting runs
+DELAY = 3.0  # seconds for one craft to finish
+MAKE_LAST = 21  # the crafting menu's Make Last button
+
+
+def ask(message):
+    """Ask for a target, and stop the macro if there isn't one."""
+    API.SysMsg(message)
+    serial = API.RequestTarget(60)
+    if not serial:
+        API.SysMsg("Nothing was targeted, so the macro stopped.", 33)
+        API.Stop()
+        API.Pause(5)  # the stop lands here
+    return serial
+
+
+def ask_type(message):
+    """Ask for an item and return its graphic, so spares of the same kind work too."""
+    item = API.FindItem(ask(message))
+    if not item:
+        API.SysMsg("That isn't an item, so the macro stopped.", 33)
+        API.Stop()
+        API.Pause(5)  # the stop lands here
+    return item.Graphic
+
+
+last_shown = [None]
+
+
+def trained():
+    """Show the skill whenever it changes, and return True once it's done."""
+    skill = API.GetSkill(SKILL)
+    if not skill:
+        return False
+    value = float(skill.Base)
+    if value != last_shown[0]:
+        last_shown[0] = value
+        API.SysMsg("%s: %.1f" % (skill.Name, value))
+    if value >= STOP_AT:
+        API.SysMsg("%s is done!" % skill.Name, 63)
+        return True
+    return False
+
+
+menu = [0]  # the crafting menu's ID, learned the first time it opens
+
+
+def open_menu():
+    """Open the crafting menu if it isn't open. Returns False once the tools run out."""
+    while not API.StopRequested:
+        if menu[0] and API.HasGump(menu[0]):
+            return True
+        tool = API.FindType(tool_type, API.Backpack)
+        if not tool:
+            API.SysMsg("Out of tools!", 33)
+            return False
+        API.UseObject(tool.Serial)
+        for _ in range(30):
+            API.Pause(0.1)
+            found = API.HasGump()
+            if found and menu[0] in (0, found):
+                menu[0] = found
+                return True
+    return False
+
+
+def use_on(serial, *targets):
+    """Use an item, then answer each target it asks for."""
+    API.UseObject(serial)
+    for target in targets:
+        if not API.WaitForTarget(timeout=3):
+            return False
+        API.Target(target)
+        API.Pause(0.2)
+    return True
+
+
+API.SysMsg("Everything of the same kind in the backpack will be cut up!", 33)
+API.CloseGump()
+tool_type = ask_type("Target the sewing kit")
+scissors = ask("Target the scissors")
+item_type = ask_type("Target one of the items being made")
+
+made = 0
+while not API.StopRequested and not trained():
+    if not open_menu():
+        break
+    API.ReplyGump(MAKE_LAST, menu[0])
+    API.Pause(DELAY)
+    made += 1
+    if made >= CUT_EVERY:
+        for item in API.FindTypeAll(item_type, API.Backpack):
+            use_on(scissors, item.Serial)
+            API.Pause(1)
+        made = 0
