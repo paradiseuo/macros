@@ -8,8 +8,8 @@ import API
 
 SKILL = "Provocation"
 STOP_AT = 100.0
-DELAY = 5.2  # the wait after a failure, plus a little slack
-EXTRA = 5  # a success waits 10 seconds instead
+DELAY = 5.2  # the wait after any attempt, plus a little slack
+RETRY = 1  # each recent success makes the next song wait longer, so keep asking
 
 
 def ask(message):
@@ -55,6 +55,12 @@ def use_bard_skill():
     """Use the skill, answering the server if it asks for an instrument first."""
     API.ClearJournal()
     API.UseSkill(SKILL)
+    API.Pause(0.4)
+    while API.InJournal("to play that song again") and not API.StopRequested:
+        API.Pause(RETRY)
+        API.ClearJournal()
+        API.UseSkill(SKILL)
+        API.Pause(0.4)
     if not API.WaitForTarget(timeout=3):
         return False
     API.Pause(0.2)
@@ -85,5 +91,3 @@ while not API.StopRequested and not trained():
         if API.WaitForTarget(timeout=3):
             API.Target(second)
     API.Pause(DELAY)
-    if API.InJournal("start a fight"):
-        API.Pause(EXTRA)
