@@ -11,11 +11,11 @@ DELAY = 10.2  # the skill's timer in seconds, plus a little slack
 
 
 def ask(message):
-    """Ask for a target, and stop the macro if there isn't one."""
+    """Ask for a target, and stop the script if there isn't one."""
     API.SysMsg(message)
     serial = API.RequestTarget(60)
     if not serial:
-        API.SysMsg("Nothing was targeted, so the macro stopped.", 33)
+        API.SysMsg("Nothing was targeted, so the script stopped.", 33)
         API.Stop()
         API.Pause(5)  # the stop lands here
     return serial
@@ -42,7 +42,7 @@ def trained():
 potion = API.FindItem(ask("Target a poison potion"))
 ammunition = ask("Target the arrows or bolts")
 if not potion:
-    API.SysMsg("That isn't a potion, so the macro stopped.", 33)
+    API.SysMsg("That isn't a potion, so the script stopped.", 33)
     API.Stop()
     API.Pause(5)  # the stop lands here
 potion_type, potion_hue = potion.Graphic, potion.Hue  # strengths differ by hue

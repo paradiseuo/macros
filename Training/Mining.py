@@ -12,11 +12,11 @@ DELAY = 2.0  # seconds for one dig to finish
 
 
 def ask(message):
-    """Ask for a target, and stop the macro if there isn't one."""
+    """Ask for a target, and stop the script if there isn't one."""
     API.SysMsg(message)
     serial = API.RequestTarget(60)
     if not serial:
-        API.SysMsg("Nothing was targeted, so the macro stopped.", 33)
+        API.SysMsg("Nothing was targeted, so the script stopped.", 33)
         API.Stop()
         API.Pause(5)  # the stop lands here
     return serial
@@ -26,18 +26,18 @@ def ask_type(message):
     """Ask for an item and return its graphic, so spares of the same kind work too."""
     item = API.FindItem(ask(message))
     if not item:
-        API.SysMsg("That isn't an item, so the macro stopped.", 33)
+        API.SysMsg("That isn't an item, so the script stopped.", 33)
         API.Stop()
         API.Pause(5)  # the stop lands here
     return item.Graphic
 
 
 def ask_spot(message):
-    """Ask for a spot on the ground or a tree, and stop the macro if there isn't one."""
+    """Ask for a spot on the ground or a tree, and stop the script if there isn't one."""
     API.SysMsg(message)
     spot = API.RequestAnyTarget(60)
     if not spot:
-        API.SysMsg("Nothing was targeted, so the macro stopped.", 33)
+        API.SysMsg("Nothing was targeted, so the script stopped.", 33)
         API.Stop()
         API.Pause(5)  # the stop lands here
     return spot
