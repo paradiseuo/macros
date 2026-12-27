@@ -1,4 +1,4 @@
-"""Checks every macro for mistakes that would stop it from running in the client."""
+"""Checks every script for mistakes that would stop it from running in the client."""
 
 import ast
 import pathlib
@@ -14,7 +14,7 @@ for path in sorted(ROOT.rglob("*.py")):
 
     text = path.read_text(encoding="utf-8")
 
-    # The client runs macros on IronPython 3.4, so newer syntax fails there.
+    # The client runs scripts on IronPython 3.4, so newer syntax fails there.
     try:
         ast.parse(text, feature_version=(3, 4))
     except SyntaxError as error:
@@ -32,4 +32,4 @@ if problems:
     print("\n".join(problems))
     sys.exit(1)
 
-print("Every macro is fine.")
+print("Every script is fine.")

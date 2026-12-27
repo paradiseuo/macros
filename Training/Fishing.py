@@ -13,11 +13,11 @@ MOVE_TILES = 8  # tiles to sail when the fish stop biting
 
 
 def ask(message):
-    """Ask for a target, and stop the macro if there isn't one."""
+    """Ask for a target, and stop the script if there isn't one."""
     API.SysMsg(message)
     serial = API.RequestTarget(60)
     if not serial:
-        API.SysMsg("Nothing was targeted, so the macro stopped.", 33)
+        API.SysMsg("Nothing was targeted, so the script stopped.", 33)
         API.Stop()
         API.Pause(5)  # the stop lands here
     return serial
@@ -45,7 +45,7 @@ pole = ask("Target the fishing pole")
 API.SysMsg("Target open water a few tiles from the boat")
 water = API.RequestAnyTarget(60)
 if not water:
-    API.SysMsg("Nothing was targeted, so the macro stopped.", 33)
+    API.SysMsg("Nothing was targeted, so the script stopped.", 33)
     API.Stop()
     API.Pause(5)  # the stop lands here
 

@@ -1,6 +1,6 @@
 name: Check
 
-# Checks that every macro can run in the client, since players run them straight from main.
+# Checks that every script can run in the client, since players run them straight from main.
 on:
   push:
     branches-ignore:
