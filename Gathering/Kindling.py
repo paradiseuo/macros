@@ -1,4 +1,4 @@
-# Cut Kindling
+# Kindling
 #
 # Needs: a dagger or another knife, in hand or in the backpack.
 #
