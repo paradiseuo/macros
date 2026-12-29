@@ -20,6 +20,12 @@ def ask(message):
     return serial
 
 
+def find_any_item():
+    """Return the first item in the backpack, or None."""
+    items = API.ItemsInContainer(API.Backpack)
+    return items[0].Serial if items else None
+
+
 last_shown = [None]
 
 
@@ -38,11 +44,11 @@ def trained():
     return False
 
 
-target = ask("Target any item")
+target = find_any_item() or ask("Target any item")
 
 while not API.StopRequested and not trained():
     if not API.FindMobile(target) and not API.FindItem(target):
-        target = ask("The target is gone. Target any item")
+        target = find_any_item() or ask("The target is gone. Target any item")
     API.UseSkill(SKILL)
     if API.WaitForTarget(timeout=2):
         API.Target(target)

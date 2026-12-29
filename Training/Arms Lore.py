@@ -1,6 +1,6 @@
 # Arms Lore
 #
-# Needs: a weapon or a piece of armor in the backpack.
+# Needs: a weapon, in hand or in the backpack, or a piece of armor to target.
 
 import API
 
@@ -18,6 +18,16 @@ def ask(message):
         API.Stop()
         API.Pause(5)  # the stop lands here
     return serial
+
+
+def find_weapon():
+    """Return a weapon that's held or in the backpack, or None."""
+    held = [API.FindLayer("OneHanded"), API.FindLayer("TwoHanded")]
+    for item in held + list(API.ItemsInContainer(API.Backpack)):
+        data = item.GetItemData() if item else None
+        if data and data.IsWeapon:
+            return item.Serial
+    return None
 
 
 last_shown = [None]
@@ -38,11 +48,15 @@ def trained():
     return False
 
 
-target = ask("Target a weapon or a piece of armor")
+target = find_weapon() or ask("Target a weapon or a piece of armor")
 
+API.ClearJournal()
 while not API.StopRequested and not trained():
+    if API.InJournal("neither weapon nor armor"):  # some tools only look like weapons
+        API.ClearJournal()
+        target = ask("That can't be judged. Target a weapon or a piece of armor")
     if not API.FindMobile(target) and not API.FindItem(target):
-        target = ask("The target is gone. Target a weapon or a piece of armor")
+        target = find_weapon() or ask("The target is gone. Target a weapon or a piece of armor")
     API.UseSkill(SKILL)
     if API.WaitForTarget(timeout=2):
         API.Target(target)

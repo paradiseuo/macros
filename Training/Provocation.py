@@ -10,6 +10,7 @@ SKILL = "Provocation"
 STOP_AT = 100.0
 DELAY = 5.2  # the wait after any attempt, plus a little slack
 RETRY = 1  # each recent success makes the next song wait longer, so keep asking
+INSTRUMENTS = [0x0EB1, 0x0EB2, 0x0EB3, 0x0E9C, 0x0E9D, 0x0E9E]  # harps, lute, drum, and tambourines
 
 
 def ask(message):
@@ -23,14 +24,20 @@ def ask(message):
     return serial
 
 
-def ask_type(message):
-    """Ask for an item and return its graphic, so spares of the same kind work too."""
+def find_only(graphics, message):
+    """Return the item when only one kind of it is in the backpack, and ask which otherwise."""
+    kinds = {}
+    for graphic in graphics:
+        for item in API.FindTypeAll(graphic, API.Backpack):
+            kinds.setdefault((item.Graphic, item.Hue), item)
+    if len(kinds) == 1:
+        return list(kinds.values())[0]
     item = API.FindItem(ask(message))
     if not item:
         API.SysMsg("That isn't an item, so the script stopped.", 33)
         API.Stop()
         API.Pause(5)  # the stop lands here
-    return item.Graphic
+    return item
 
 
 last_shown = [None]
@@ -86,7 +93,7 @@ def use_bard_skill():
 
 
 API.SysMsg("Keep an eye on this one: the winner may come for you", 33)
-instrument_type = ask_type("Target the instrument")
+instrument_type = find_only(INSTRUMENTS, "Target the kind of instrument to play").Graphic
 first = ask("Target the first monster")
 second = ask("Target the second monster")
 

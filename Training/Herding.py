@@ -10,6 +10,7 @@ import API
 SKILL = "Herding"
 STOP_AT = 100.0
 DELAY = 1.1  # seconds between attempts
+CROOKS = [0x0E81, 0x0E82]
 
 
 def ask(message):
@@ -21,6 +22,19 @@ def ask(message):
         API.Stop()
         API.Pause(5)  # the stop lands here
     return serial
+
+
+def find_item(graphics):
+    """Return an item of one of these kinds, from the hands or the backpack, or None."""
+    for layer in ("OneHanded", "TwoHanded"):
+        held = API.FindLayer(layer)
+        if held and held.Graphic in graphics:
+            return held
+    for graphic in graphics:
+        item = API.FindType(graphic, API.Backpack)
+        if item:
+            return item
+    return None
 
 
 last_shown = [None]
@@ -52,7 +66,7 @@ def use_on(serial, *targets):
     return True
 
 
-crook = ask("Target the shepherd's crook")
+crook = find_item(CROOKS) or ask("Target the shepherd's crook")
 creature = ask("Target the creature to herd")
 
 while not API.StopRequested and not trained():

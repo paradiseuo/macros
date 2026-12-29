@@ -8,6 +8,8 @@ import API
 SKILL = "Poisoning"
 STOP_AT = 100.0
 DELAY = 10.2  # the skill's timer in seconds, plus a little slack
+POISON = 0x0F0A
+AMMUNITION = [0x0F3F, 0x1BFB]  # arrows and bolts
 
 
 def ask(message):
@@ -19,6 +21,22 @@ def ask(message):
         API.Stop()
         API.Pause(5)  # the stop lands here
     return serial
+
+
+def find_only(graphics, message):
+    """Return the item when only one kind of it is in the backpack, and ask which otherwise."""
+    kinds = {}
+    for graphic in graphics:
+        for item in API.FindTypeAll(graphic, API.Backpack):
+            kinds.setdefault((item.Graphic, item.Hue), item)
+    if len(kinds) == 1:
+        return list(kinds.values())[0]
+    item = API.FindItem(ask(message))
+    if not item:
+        API.SysMsg("That isn't an item, so the script stopped.", 33)
+        API.Stop()
+        API.Pause(5)  # the stop lands here
+    return item
 
 
 last_shown = [None]
@@ -39,12 +57,8 @@ def trained():
     return False
 
 
-potion = API.FindItem(ask("Target a poison potion"))
-ammunition = ask("Target the arrows or bolts")
-if not potion:
-    API.SysMsg("That isn't a potion, so the script stopped.", 33)
-    API.Stop()
-    API.Pause(5)  # the stop lands here
+potion = find_only([POISON], "Target the strength of poison to use")
+ammunition = find_only(AMMUNITION, "Target the arrows or bolts").Serial
 potion_type, potion_hue = potion.Graphic, potion.Hue  # strengths differ by hue
 
 while not API.StopRequested and not trained():

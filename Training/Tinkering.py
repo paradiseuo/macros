@@ -9,6 +9,7 @@ SKILL = "Tinkering"
 STOP_AT = 100.0
 DELAY = 3.0  # seconds for one craft to finish
 MAKE_LAST = 21  # the crafting menu's Make Last button
+TOOLS = [0x1EB8, 0x1EB9, 0x1EBC]  # tinker's tools
 
 
 def ask(message):
@@ -30,6 +31,25 @@ def ask_type(message):
         API.Stop()
         API.Pause(5)  # the stop lands here
     return item.Graphic
+
+
+def find_item(graphics):
+    """Return an item of one of these kinds, from the hands or the backpack, or None."""
+    for layer in ("OneHanded", "TwoHanded"):
+        held = API.FindLayer(layer)
+        if held and held.Graphic in graphics:
+            return held
+    for graphic in graphics:
+        item = API.FindType(graphic, API.Backpack)
+        if item:
+            return item
+    return None
+
+
+def find_or_ask(graphics, message):
+    """Ask for an item only when none of these kinds is at hand, and remember its kind."""
+    if not find_item(graphics):
+        graphics.append(ask_type(message))
 
 
 last_shown = [None]
@@ -58,7 +78,7 @@ def open_menu():
     while not API.StopRequested:
         if menu[0] and API.HasGump(menu[0]):
             return True
-        tool = API.FindType(tool_type, API.Backpack)
+        tool = find_item(TOOLS)
         if not tool:
             API.SysMsg("Out of tools!", 33)
             return False
@@ -74,7 +94,7 @@ def open_menu():
 
 API.SysMsg("Make one item by hand first, if you haven't")
 API.CloseGump()
-tool_type = ask_type("Target the tinker's tools")
+find_or_ask(TOOLS, "Target the tinker's tools")
 
 while not API.StopRequested and not trained():
     if not open_menu():

@@ -7,6 +7,7 @@ import API
 SKILL = "Animal Lore"
 STOP_AT = 100.0
 DELAY = 1.1  # the skill's timer in seconds, plus a little slack
+REACH = 8  # tiles
 
 
 def ask(message):
@@ -18,6 +19,14 @@ def ask(message):
         API.Stop()
         API.Pause(5)  # the stop lands here
     return serial
+
+
+def find_pet():
+    """Return one's own nearest pet, or None."""
+    for mobile in API.GetAllMobiles(distance=REACH, isGhost=False):
+        if mobile.IsRenamable and not mobile.IsHuman and mobile.Serial != API.Player.Serial:
+            return mobile.Serial
+    return None
 
 
 last_shown = [None]
@@ -38,11 +47,12 @@ def trained():
     return False
 
 
-target = ask("Target a tamed creature")
+target = find_pet() or ask("Target a tamed creature")
 
 while not API.StopRequested and not trained():
-    if not API.FindMobile(target) and not API.FindItem(target):
-        target = ask("The target is gone. Target a tamed creature")
+    mobile = API.FindMobile(target)
+    if not mobile or mobile.Distance > REACH:
+        target = find_pet() or ask("The target is gone. Target a tamed creature")
     API.UseSkill(SKILL)
     if API.WaitForTarget(timeout=2):
         API.Target(target)
