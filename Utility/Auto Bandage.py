@@ -29,7 +29,6 @@ def bandage_self():
     API.UseObject(bandage.Serial)
     if API.WaitForTarget(timeout=2):
         API.TargetSelf()
-        API.CreateCooldownBar(bandage_time(), "Bandage", 33)
         API.Pause(bandage_time())
     return True
 
