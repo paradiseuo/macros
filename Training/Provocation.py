@@ -51,18 +51,28 @@ def trained():
     return False
 
 
-def use_bard_skill():
-    """Use the skill, answering the server if it asks for an instrument first."""
+def ask_for_song():
+    """Use the skill, and return True once the target cursor comes, or False if it's refused.
+
+    Either answer can take a moment on a slow connection, so this waits up to 3 seconds for one.
+    """
     API.ClearJournal()
     API.UseSkill(SKILL)
-    API.Pause(0.4)
-    while API.InJournal("to play that song again") and not API.StopRequested:
+    for _ in range(60):
+        if API.HasTarget():
+            return True
+        if API.InJournal("to play that song again") or API.StopRequested:
+            return False
+        API.Pause(0.05)
+    return False
+
+
+def use_bard_skill():
+    """Use the skill, answering the server if it asks for an instrument first."""
+    while not ask_for_song():
+        if API.StopRequested or not API.InJournal("to play that song again"):
+            return False
         API.Pause(RETRY)
-        API.ClearJournal()
-        API.UseSkill(SKILL)
-        API.Pause(0.4)
-    if not API.WaitForTarget(timeout=3):
-        return False
     API.Pause(0.2)
     if API.InJournal("instrument shall you play"):
         instrument = API.FindType(instrument_type, API.Backpack)
