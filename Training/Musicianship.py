@@ -7,6 +7,7 @@ import API
 SKILL = "Musicianship"
 STOP_AT = 100.0
 DELAY = 1.1  # seconds between songs
+INSTRUMENTS = [0x0EB1, 0x0EB2, 0x0EB3, 0x0E9C, 0x0E9D, 0x0E9E]  # harps, lute, drum, and tambourines
 
 
 def ask(message):
@@ -18,6 +19,19 @@ def ask(message):
         API.Stop()
         API.Pause(5)  # the stop lands here
     return serial
+
+
+def find_item(graphics):
+    """Return an item of one of these kinds, from the hands or the backpack, or None."""
+    for layer in ("OneHanded", "TwoHanded"):
+        held = API.FindLayer(layer)
+        if held and held.Graphic in graphics:
+            return held
+    for graphic in graphics:
+        item = API.FindType(graphic, API.Backpack)
+        if item:
+            return item
+    return None
 
 
 last_shown = [None]
@@ -38,7 +52,7 @@ def trained():
     return False
 
 
-instrument = ask("Target the instrument")
+instrument = find_item(INSTRUMENTS) or ask("Target the instrument")
 
 while not API.StopRequested and not trained():
     API.UseObject(instrument)

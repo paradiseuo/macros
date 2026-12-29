@@ -7,28 +7,7 @@ import API
 SKILL = "Camping"
 STOP_AT = 100.0
 DELAY = 1.1  # seconds between attempts
-
-
-def ask(message):
-    """Ask for a target, and stop the script if there isn't one."""
-    API.SysMsg(message)
-    serial = API.RequestTarget(60)
-    if not serial:
-        API.SysMsg("Nothing was targeted, so the script stopped.", 33)
-        API.Stop()
-        API.Pause(5)  # the stop lands here
-    return serial
-
-
-def ask_type(message):
-    """Ask for an item and return its graphic, so spares of the same kind work too."""
-    item = API.FindItem(ask(message))
-    if not item:
-        API.SysMsg("That isn't an item, so the script stopped.", 33)
-        API.Stop()
-        API.Pause(5)  # the stop lands here
-    return item.Graphic
-
+KINDLING = 0x0DE1
 
 last_shown = [None]
 
@@ -48,10 +27,8 @@ def trained():
     return False
 
 
-kindling_type = ask_type("Target the kindling")
-
 while not API.StopRequested and not trained():
-    kindling = API.FindType(kindling_type, API.Backpack)
+    kindling = API.FindType(KINDLING, API.Backpack)
     if not kindling:
         API.SysMsg("Out of kindling!", 33)
         break

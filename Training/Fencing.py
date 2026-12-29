@@ -23,6 +23,19 @@ def ask(message):
     return serial
 
 
+def find_follower(is_person, message):
+    """Return one's own pet nearby, and ask when there's none or more than one."""
+    followers = [
+        mobile
+        for mobile in API.GetAllMobiles(distance=10, isGhost=False)
+        if mobile.IsRenamable and mobile.IsHuman == is_person and mobile.Serial != API.Player.Serial
+    ]
+    if len(followers) != 1:
+        return ask(message)
+    API.SysMsg("Training on %s" % followers[0].Name)
+    return followers[0].Serial
+
+
 last_shown = [None]
 
 
@@ -51,7 +64,7 @@ def bandage_time():
     return 5.5
 
 
-partner = ask("Target the pet to train on")
+partner = find_follower(False, "Target the pet to train on")
 API.SetWarMode(True)
 API.Attack(partner)
 

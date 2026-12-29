@@ -15,6 +15,7 @@ SMELT_EVERY = 10  # crafts between smelting runs
 DELAY = 3.0  # seconds for one craft to finish
 MAKE_LAST = 21  # the crafting menu's Make Last button
 SMELT = 14  # the crafting menu's Smelt Item button
+TOOLS = [0x13E3, 0x13E4, 0x0FBB, 0x0FBC]  # smith's hammer and tongs
 
 
 def ask(message):
@@ -36,6 +37,25 @@ def ask_type(message):
         API.Stop()
         API.Pause(5)  # the stop lands here
     return item.Graphic
+
+
+def find_item(graphics):
+    """Return an item of one of these kinds, from the hands or the backpack, or None."""
+    for layer in ("OneHanded", "TwoHanded"):
+        held = API.FindLayer(layer)
+        if held and held.Graphic in graphics:
+            return held
+    for graphic in graphics:
+        item = API.FindType(graphic, API.Backpack)
+        if item:
+            return item
+    return None
+
+
+def find_or_ask(graphics, message):
+    """Ask for an item only when none of these kinds is at hand, and remember its kind."""
+    if not find_item(graphics):
+        graphics.append(ask_type(message))
 
 
 last_shown = [None]
@@ -64,7 +84,7 @@ def open_menu():
     while not API.StopRequested:
         if menu[0] and API.HasGump(menu[0]):
             return True
-        tool = API.FindType(tool_type, API.Backpack)
+        tool = find_item(TOOLS)
         if not tool:
             API.SysMsg("Out of tools!", 33)
             return False
@@ -80,7 +100,7 @@ def open_menu():
 
 API.SysMsg("Everything of the same kind in the backpack will be smelted!", 33)
 API.CloseGump()
-tool_type = ask_type("Target the smith's hammer")
+find_or_ask(TOOLS, "Target the smith's hammer")
 item_type = ask_type("Target one of the items being made")
 
 
