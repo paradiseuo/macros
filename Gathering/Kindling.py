@@ -8,7 +8,6 @@
 import API
 
 REACH = 2  # tiles
-DELAY = 0.1  # seconds between cuts
 KNIVES = [
     0x0F51, 0x0F52,  # dagger
     0x0EC4, 0x0EC5,  # skinning knife
@@ -16,8 +15,11 @@ KNIVES = [
     0x0EC2, 0x0EC3,  # cleaver
 ]
 
-NO_WOOD = "not enough wood"
-REFUSED = ["can't use a bladed item", "too far away", "cannot be seen", "can not be seen"]
+# What the game answers to a cut
+GOT_SOME = "kindling into your backpack"
+PACK_FULL = "can't place any kindling"
+TREE_DONE = ["not enough wood", "can't use a bladed item", "too far away", "not be seen", "cannot be seen"]
+TOO_SOON = "must wait to perform"
 
 
 def find_knife():
@@ -30,6 +32,10 @@ def find_knife():
         if knife:
             return knife
     return None
+
+
+def key(piece):
+    return (piece.X, piece.Y, piece.Z, piece.Graphic)
 
 
 def nearest_tree(skipped):
@@ -45,8 +51,21 @@ def nearest_tree(skipped):
     return best
 
 
-def key(piece):
-    return (piece.X, piece.Y, piece.Z, piece.Graphic)
+def wait_for(messages, cursor=False):
+    """Wait up to 3 seconds for the game to answer, however slow the connection is.
+
+    Returns the message that came, "cursor" for a target cursor when that's wanted, or None.
+    """
+    for _ in range(60):
+        if cursor and API.HasTarget():
+            return "cursor"
+        for message in messages:
+            if API.InJournal(message):
+                return message
+        if API.StopRequested:
+            return None
+        API.Pause(0.05)
+    return None
 
 
 skipped = set()
@@ -65,12 +84,17 @@ while not API.StopRequested:
 
     API.ClearJournal()
     API.UseObject(knife.Serial)
-    if API.WaitForTarget(timeout=3):
-        API.Target(tree.X, tree.Y, tree.Z, tree.Graphic)
-        API.Pause(DELAY)
-        if API.InJournal(NO_WOOD) or API.InJournalAny(REFUSED):
-            skipped.add(key(tree))
-        else:
-            cuts += 1
-    else:
-        API.Pause(DELAY)
+    if wait_for([TOO_SOON], cursor=True) != "cursor":
+        API.Pause(0.1)
+        continue
+
+    API.Target(tree.X, tree.Y, tree.Z, tree.Graphic)
+    answer = wait_for([GOT_SOME, PACK_FULL] + TREE_DONE)
+    if answer == GOT_SOME:
+        cuts += 1
+    elif answer == PACK_FULL:
+        API.SysMsg("Your backpack is full. Cuts made: %d" % cuts, 33)
+        break
+    elif answer:
+        skipped.add(key(tree))
+    API.Pause(0.05)
