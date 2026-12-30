@@ -1,7 +1,9 @@
 # Inscription
 #
-# First: write one scroll by hand that succeeds about half the time, so Make Last knows which.
-# Needs: scribe's pens, blank scrolls, and reagents. It meditates whenever mana runs low.
+# Writes the same scroll over and over, and meditates whenever mana runs low.
+#
+# Write one by hand first that succeeds about half the time, so Make Last knows which. Bring
+# scribe's pens, blank scrolls, and reagents.
 
 import API
 

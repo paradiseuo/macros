@@ -1,10 +1,9 @@
 # Remove Trap
 #
-# First: set one trap on the box by hand, so Make Last knows which.
-# Needs: tinker's tools, a lockable box with its key, and an ingot plus a bolt or a potion for
-# each trap.
+# Traps a box, locks it, unlocks it, and disarms the trap, over and over.
 #
-# It sets a trap, locks the box, unlocks it, and disarms the trap.
+# Set one trap on the box by hand first, so Make Last knows which. Bring tinker's tools, a
+# lockable box with its key, and an ingot plus a bolt or a potion for each trap.
 
 import API
 

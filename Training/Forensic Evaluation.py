@@ -1,6 +1,8 @@
 # Forensic Evaluation
 #
-# Needs: a fresh corpse below 36 skill. From 36 on, any person or creature works, such as a pet.
+# Examines a corpse or a creature over and over.
+#
+# Stand by a fresh corpse until 36 skill. After that, any person or creature works, such as a pet.
 
 import API
 

@@ -1,9 +1,9 @@
 # Kindling
 #
-# Needs: a dagger or another knife, in hand or in the backpack.
+# Cuts kindling from the nearest tree until no tree in reach has wood left.
 #
-# Stand within 2 tiles of a tree. It cuts the nearest one until the wood runs out, then any other
-# in reach, and stops when there's nothing left to cut.
+# Bring a dagger or another knife, and stand within 2 tiles of a tree. It collects items, so you
+# must stay at the keyboard.
 
 import API
 

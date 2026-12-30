@@ -1,6 +1,8 @@
 # Anatomy
 #
-# Needs: any creature or person, such as a pet.
+# Studies a creature or a person over and over.
+#
+# Stand near anybody, such as a pet.
 
 import API
 

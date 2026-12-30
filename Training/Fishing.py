@@ -1,9 +1,8 @@
 # Fishing
 #
-# Needs: a fishing pole, on a boat in open water.
+# Fishes the water around your boat, and sails a little farther whenever the fish stop biting.
 #
-# It casts at the open water around the boat, and sails a few tiles forward whenever the fish stop
-# biting.
+# Start it on a boat in open water, with a fishing pole.
 
 import API
 

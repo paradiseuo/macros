@@ -1,7 +1,9 @@
 # Cartography
 #
-# First: make one item by hand, so Make Last knows what to make.
-# Needs: spare tools in the backpack, and materials: blank maps or scrolls.
+# Draws the same map over and over.
+#
+# Make one by hand first, so Make Last knows what to make. Bring spare tools and blank maps or
+# scrolls.
 
 import API
 

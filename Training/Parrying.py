@@ -1,8 +1,8 @@
 # Parrying
 #
-# Needs: a shield equipped, a swarm of weak monsters, and bandages.
+# Keeps you bandaged while monsters beat on your shield.
 #
-# It keeps the character bandaged while the monsters do the rest.
+# Hold a shield, bring bandages, and stand in a swarm of weak monsters.
 
 import API
 

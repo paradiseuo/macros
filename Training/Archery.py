@@ -1,8 +1,9 @@
 # Archery
 #
-# Needs: a pet of one's own, a bow or a crossbow, ammunition, and bandages.
+# Shoots your own pet, and bandages it whenever it gets low.
 #
-# It attacks the pet, and bandages it whenever it gets low.
+# Hold a bow or a crossbow in hand, and bring a pet of your own and a lot of bandages. Bring
+# plenty of arrows or bolts too.
 
 import API
 

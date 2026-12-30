@@ -1,6 +1,8 @@
 # Arms Lore
 #
-# Needs: a weapon, in hand or in the backpack, or a piece of armor to target.
+# Examines a weapon or a piece of armor over and over.
+#
+# Have a weapon in hand or in your backpack, or pick a piece of armor when it asks.
 
 import API
 

@@ -1,6 +1,8 @@
 # Detecting Hidden
 #
-# Needs nothing. It searches the character's own spot, and any spot trains it.
+# Searches the spot you stand on over and over.
+#
+# Run it anywhere. It needs nothing.
 
 import API
 

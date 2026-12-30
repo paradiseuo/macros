@@ -1,8 +1,8 @@
 # Meditation
 #
-# Needs: reagents for Night Sight, or any spell set as SPELL.
+# Spends a little mana, then meditates back to full, over and over.
 #
-# It spends a little mana, then meditates back to full.
+# Bring reagents for Night Sight, or change SPELL in the script to another one.
 
 import API
 

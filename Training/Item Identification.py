@@ -1,6 +1,8 @@
 # Item Identification
 #
-# Needs: any item.
+# Identifies the same item over and over.
+#
+# Have any item with you.
 
 import API
 

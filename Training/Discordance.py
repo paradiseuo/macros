@@ -1,9 +1,9 @@
 # Discordance
 #
-# Needs: an instrument, and spares, in the backpack, and a monster close to the bard's skill.
+# Plays discord on a monster over and over, and asks for another when it's gone.
 #
-# It asks for another monster when the first is gone. Restart it to pick a tougher one as the
-# skill rises.
+# Bring an instrument and spares, and find a monster close to your skill. Restart it to pick a
+# tougher one as you improve.
 
 import API
 

@@ -1,6 +1,8 @@
 # Taste Identification
 #
-# Needs: a piece of food, which is never used up.
+# Tastes the same food over and over.
+#
+# Bring a piece of food, which is never used up.
 
 import API
 

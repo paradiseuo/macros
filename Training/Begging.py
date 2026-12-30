@@ -1,6 +1,8 @@
 # Begging
 #
-# Needs: townsfolk nearby. Press F1 to beg from the nearest one.
+# Begs from the nearest townsperson each time you press F1.
+#
+# Stand near townsfolk and press F1. It doesn't beg on its own.
 
 import API
 

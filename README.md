@@ -8,7 +8,7 @@ The client reads whatever is on `main`, so a change reaches players within about
 
 ## Writing a Script
 - Each file's name is what players see. A script named after a skill is listed under `Skill Training`, in that skill's category, and any other under its folder's name, such as `Utility`.
-- The comment at the top says what the script needs.
+- The comment at the top has the script's name, what it does, and how to use it, with an empty `#` between each. The Scripts window shows the last two beside the name, so keep them short, and put anything that could hurt the player or destroy an item in them.
 - A script runs without any editing. It asks for targets in game, and settings that some players may want to change go at the top.
 - Every command is listed in the [script reference](https://github.com/paradiseuo/client/blob/main/src/ClassicUO.Client/LegionScripting/docs/LegionAPI.md). Scripts use Python 3.4, so the check refuses newer syntax.
 - Every loop is `while not API.StopRequested:` with an `API.Pause` in it, so `Stop` works.

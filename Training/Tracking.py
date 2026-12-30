@@ -1,6 +1,8 @@
 # Tracking
 #
-# Needs: something to find nearby, such as a busy spawn. Only successful searches train it.
+# Looks for tracks over and over.
+#
+# Stand near something to find, such as a busy spawn. Only successful searches train it.
 
 import API
 

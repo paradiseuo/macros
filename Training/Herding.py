@@ -1,9 +1,9 @@
 # Herding
 #
-# Needs: a shepherd's crook, and a creature close to the shepherd's skill.
+# Herds a creature to the spot it already stands on, over and over.
 #
-# It sends the creature to the spot it already stands on. Restart it to pick a harder one as the
-# skill rises.
+# Bring a shepherd's crook, and find a creature close to your skill. Restart it to pick a harder
+# one as you improve.
 
 import API
 

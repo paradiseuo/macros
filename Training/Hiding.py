@@ -1,6 +1,8 @@
 # Hiding
 #
-# Works anywhere but the character's own house.
+# Hides over and over.
+#
+# Run it anywhere but in your own house.
 
 import API
 

@@ -1,8 +1,8 @@
 # Fencing
 #
-# Needs: a pet of one's own, bandages, and a fencing weapon in hand.
+# Fights your own pet, and bandages it whenever it gets low.
 #
-# It attacks the pet, and bandages it whenever it gets low.
+# Hold a fencing weapon in hand, and bring a pet of your own and a lot of bandages.
 
 import API
 

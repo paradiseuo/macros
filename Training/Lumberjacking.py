@@ -1,9 +1,8 @@
 # Lumberjacking
 #
-# Needs: an axe, in hand or in the backpack.
+# Chops the nearest tree until the wood runs out, then waits for you to walk to another.
 #
-# It chops the nearest tree within 2 tiles until the wood runs out, then waits up to 2 minutes for
-# the character to walk to another.
+# Bring an axe and stand within 2 tiles of a tree. It waits up to 2 minutes for the next one.
 
 import API
 

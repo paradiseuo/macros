@@ -1,8 +1,8 @@
 # Swordsmanship
 #
-# Needs: a pet of one's own, bandages, and a sword in hand.
+# Fights your own pet, and bandages it whenever it gets low.
 #
-# It attacks the pet, and bandages it whenever it gets low.
+# Hold a sword in hand, and bring a pet of your own and a lot of bandages.
 
 import API
 

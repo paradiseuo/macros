@@ -1,11 +1,10 @@
 # Blacksmithing
 #
-# First: make one item by hand, so Make Last knows what to make.
-# Needs: a smith's hammer, spare hammers, ingots, and an anvil and a forge nearby.
+# Forges the same item over and over, and smelts each one to get two thirds of the iron back.
 #
-# It smelts what it makes, which returns two thirds of the iron.
-# WARNING: it smelts every item of the same kind in the backpack, so keep valuable gear
-# elsewhere.
+# Make one by hand first, so Make Last knows what to make. Stand by an anvil and a forge with
+# ingots and spare hammers. WARNING: it smelts every item of that kind in your backpack, so keep
+# good gear elsewhere.
 
 import API
 

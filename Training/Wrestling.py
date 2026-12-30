@@ -1,8 +1,8 @@
 # Wrestling
 #
-# Needs: a pet of one's own, bandages, and both hands empty.
+# Fights your own pet, and bandages it whenever it gets low.
 #
-# It attacks the pet, and bandages it whenever it gets low.
+# Empty both hands, and bring a pet of your own and a lot of bandages.
 
 import API
 
