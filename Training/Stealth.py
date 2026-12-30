@@ -1,6 +1,8 @@
 # Stealth
 #
-# Needs: 100 Hiding, somewhere quiet. It hides whenever the character is seen.
+# Uses Stealth over and over, and hides again whenever you're seen.
+#
+# Have 100 Hiding, and find somewhere quiet.
 
 import API
 

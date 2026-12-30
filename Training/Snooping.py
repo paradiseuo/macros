@@ -1,8 +1,8 @@
 # Snooping
 #
-# Needs: membership in the Thieves' Guild, and a townsperson within 1 tile.
+# Peeks into a townsperson's pack over and over.
 #
-# Every peek costs 4 Karma.
+# Join the Thieves' Guild first, and stand beside a townsperson. Every peek costs 4 Karma.
 
 import API
 

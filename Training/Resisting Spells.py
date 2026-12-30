@@ -1,10 +1,10 @@
 # Resisting Spells
 #
-# Needs: reagents, and enough Magery to cast the spells below.
+# Casts damage spells on yourself and heals before each one, with harder spells as the skill
+# rises.
 #
-# WARNING: the spells hurt the caster. Run it outside a guard zone, with nothing hostile nearby.
-# It heals before each spell, and changes spells as the skill rises, since each circle stops
-# training at its own limit.
+# Bring reagents, and enough Magery for Harm at first and Flame Strike by the end. WARNING: the
+# spells hurt you. Run it outside a guard zone, with nothing hostile nearby.
 
 import API
 

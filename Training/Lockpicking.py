@@ -1,8 +1,8 @@
 # Lockpicking
 #
-# Needs: lockpicks, and a locked box with its key.
+# Locks a box with its key and picks it open again, over and over.
 #
-# A box made with 50 Tinkering comes first, then one made with 75, then one made with 100.
+# Bring lockpicks and a locked box with its key: one made with 50 Tinkering, then 75, then 100.
 # Restart it for each harder box.
 
 import API

@@ -1,6 +1,8 @@
 # Spirit Speak
 #
-# Needs nothing.
+# Speaks with the spirits over and over.
+#
+# Run it anywhere. It needs nothing.
 
 import API
 

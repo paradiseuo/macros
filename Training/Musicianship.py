@@ -1,6 +1,8 @@
 # Musicianship
 #
-# Needs: an instrument. Playing doesn't wear it out.
+# Plays an instrument over and over.
+#
+# Bring an instrument. Playing doesn't wear it out.
 
 import API
 

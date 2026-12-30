@@ -1,8 +1,8 @@
 # Veterinary
 #
-# Needs: a hearty pet of one's own, and several thousand bandages.
+# Attacks your own pet, and bandages it whenever it gets low.
 #
-# It attacks the pet, and bandages it whenever it gets low.
+# Bring a hearty pet of your own and several thousand bandages.
 
 import API
 

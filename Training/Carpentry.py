@@ -1,7 +1,8 @@
 # Carpentry
 #
-# First: make one item by hand, so Make Last knows what to make.
-# Needs: spare tools in the backpack, and materials: boards.
+# Builds the same item over and over.
+#
+# Make one by hand first, so Make Last knows what to make. Bring spare tools and boards.
 
 import API
 

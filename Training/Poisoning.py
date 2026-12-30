@@ -1,7 +1,8 @@
 # Poisoning
 #
-# Needs: a stack of poison potions that succeed about half the time, and a stack of arrows or
-# bolts.
+# Poisons a stack of arrows or bolts over and over.
+#
+# Bring a stack of them, and a stack of poison potions that succeed about half the time.
 
 import API
 

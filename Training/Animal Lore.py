@@ -1,6 +1,8 @@
 # Animal Lore
 #
-# Needs: any tamed creature.
+# Studies a tamed creature over and over.
+#
+# Stand near any tamed creature.
 
 import API
 

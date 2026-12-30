@@ -1,9 +1,9 @@
 # Mining
 #
-# Needs: a pickaxe or a shovel, and spares, in the backpack.
+# Digs the nearest rock until the ore runs out, then waits for you to walk to another spot.
 #
-# It digs the nearest rock or cave floor within 2 tiles until the ore runs out, then waits up to 2
-# minutes for the character to walk to another spot.
+# Bring a pickaxe or a shovel, and spares, and stand within 2 tiles of rock or a cave floor. It
+# waits up to 2 minutes for the next spot.
 
 import API
 

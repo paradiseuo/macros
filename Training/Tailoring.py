@@ -1,11 +1,10 @@
 # Tailoring
 #
-# First: make one item by hand, so Make Last knows what to make.
-# Needs: sewing kits, scissors, and cloth or leather.
+# Sews the same item over and over, and cuts each one back into cloth or leather.
 #
-# It cuts what it makes back into cloth or leather.
-# WARNING: it cuts every item of the same kind in the backpack, so keep worn clothing and armor
-# elsewhere.
+# Make one by hand first, so Make Last knows what to make. Bring sewing kits, scissors, and cloth
+# or leather. WARNING: it cuts up every item of that kind in your backpack, so keep worn clothing
+# and armor elsewhere.
 
 import API
 

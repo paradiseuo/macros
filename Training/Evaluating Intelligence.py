@@ -1,6 +1,8 @@
 # Evaluating Intelligence
 #
-# Needs: a person or a creature. Another player gives the best gains.
+# Studies a creature or a person over and over.
+#
+# Stand near anybody. Another player gives the best gains.
 
 import API
 

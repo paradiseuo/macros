@@ -1,6 +1,8 @@
 # Peacemaking
 #
-# Needs: an instrument, and spares, in the backpack. It calms the whole area.
+# Calms the whole area over and over.
+#
+# Bring an instrument and spares.
 
 import API
 

@@ -1,9 +1,10 @@
 # Magery
 #
-# Needs: reagents for the spells below. It meditates whenever mana runs low.
+# Casts spells on yourself, always one that still fails some of the time, and meditates whenever
+# mana runs low.
 #
-# It changes spells as Magery rises, always one that still fails some of the time.
-# Flame Strike hurts the caster, so it heals before casting another.
+# Bring reagents. WARNING: late in the skill it casts Flame Strike, which hurts you, and it heals
+# you before each one.
 
 import API
 

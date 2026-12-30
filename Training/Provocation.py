@@ -1,8 +1,9 @@
 # Provocation
 #
-# Needs: an instrument, and spares, in the backpack, and two monsters.
+# Sets two monsters on each other over and over.
 #
-# WARNING: watch it while it runs, since the winner may come looking for the bard.
+# Bring an instrument and spares, and find two monsters. WARNING: watch it while it runs, since
+# the winner may come looking for you.
 
 import API
 

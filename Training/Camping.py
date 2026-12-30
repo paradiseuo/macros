@@ -1,6 +1,8 @@
 # Camping
 #
-# Needs: a stack of kindling in the backpack.
+# Lights one campfire after another.
+#
+# Bring a stack of kindling in your backpack.
 
 import API
 
